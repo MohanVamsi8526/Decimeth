@@ -1,4 +1,3 @@
-
 import time
 import re
 import requests
@@ -7,7 +6,12 @@ from collections import OrderedDict
 from threading import RLock
 from urllib.parse import urlparse
 
-from config import GITHUB_TOKEN, LOCAL_EMBEDDING_MODEL
+from config import GITHUB_TOKEN
+
+from core.embedding_provider import (
+    cloud_embedding_enabled,
+    embedding_cache_key
+)
 
 
 class RepositoryCache:
@@ -18,14 +22,21 @@ class RepositoryCache:
     _hits = 0
     _misses = 0
 
-    MAX_REPOSITORIES = 5
-    TTL_SECONDS = 3600
+    MAX_REPOSITORIES = (
+        1 if cloud_embedding_enabled() else 5
+    )
+
+    TTL_SECONDS = (
+        300 if cloud_embedding_enabled() else 3600
+    )
+
     INDEX_VERSION = "decimeth-hybrid-v1"
 
     @staticmethod
     def normalize_url(repo_url):
 
         parsed = urlparse(repo_url.strip())
+
         parts = parsed.path.strip("/").split("/")
 
         if (
@@ -36,15 +47,32 @@ class RepositoryCache:
             or parsed.query
             or parsed.fragment
         ):
-            raise ValueError("Invalid GitHub repository URL")
+
+            raise ValueError(
+                "Invalid GitHub repository URL"
+            )
 
         owner, repo = parts
+
         repo = repo.removesuffix(".git")
 
-        if not repo:
-            raise ValueError("Invalid repository name")
+        if (
+            not re.fullmatch(
+                r"[A-Za-z0-9-]+", owner
+            )
+            or not re.fullmatch(
+                r"[A-Za-z0-9_.-]+", repo
+            )
+            or repo in {".", ".."}
+        ):
 
-        return f"https://github.com/{owner}/{repo}".lower()
+            raise ValueError(
+                "Invalid repository name"
+            )
+
+        return (
+            f"https://github.com/{owner}/{repo}"
+        ).lower()
 
     @staticmethod
     def validate_commit_sha(commit_sha):
@@ -56,11 +84,77 @@ class RepositoryCache:
                 commit_sha.strip()
             )
         ):
+
             raise ValueError(
-                "A full 40-character Git commit SHA is required"
+                "A full 40-character "
+                "Git commit SHA is required"
             )
 
         return commit_sha.strip().lower()
+
+    @staticmethod
+    def _github_headers():
+
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "Decimeth"
+        }
+
+        if GITHUB_TOKEN:
+
+            headers["Authorization"] = (
+                f"Bearer {GITHUB_TOKEN}"
+            )
+
+        return headers
+
+    @classmethod
+    def _repository_metadata(cls, repo_url):
+
+        owner, repo = cls.normalize_url(
+            repo_url
+        ).split("/")[-2:]
+
+        response = requests.get(
+            f"https://api.github.com/repos/{owner}/{repo}",
+            headers=cls._github_headers(),
+            timeout=15
+        )
+
+        response.raise_for_status()
+
+        metadata = response.json()
+
+        if cloud_embedding_enabled() and (
+            metadata.get("private") is not False
+            or metadata.get(
+                "visibility", "public"
+            ) != "public"
+        ):
+
+            raise ValueError(
+                "Cloud analysis supports only public repositories"
+            )
+
+        return metadata
+
+    @classmethod
+    def verify_public_repository(cls, repo_url):
+
+        metadata = cls._repository_metadata(
+            repo_url
+        )
+
+        if (
+            metadata.get("private") is not False
+            or metadata.get(
+                "visibility", "public"
+            ) != "public"
+        ):
+
+            raise ValueError(
+                "Only public repositories are supported"
+            )
 
     @classmethod
     def get_latest_commit(cls, repo_url):
@@ -69,30 +163,14 @@ class RepositoryCache:
 
         owner, repo = normalized.split("/")[-2:]
 
-        headers = {
-            "Accept": "application/vnd.github+json"
-        }
-
-        if GITHUB_TOKEN:
-            headers["Authorization"] = (
-                f"Bearer {GITHUB_TOKEN}"
-            )
-
-        repository_response = requests.get(
-            f"https://api.github.com/repos/{owner}/{repo}",
-            headers=headers,
-            timeout=15
-        )
-
-        repository_response.raise_for_status()
-
-        default_branch = (
-            repository_response.json()["default_branch"]
-        )
+        default_branch = cls._repository_metadata(
+            normalized
+        )["default_branch"]
 
         commit_response = requests.get(
-            f"https://api.github.com/repos/{owner}/{repo}/commits",
-            headers=headers,
+            f"https://api.github.com/repos/"
+            f"{owner}/{repo}/commits",
+            headers=cls._github_headers(),
             params={
                 "sha": default_branch,
                 "per_page": 1
@@ -105,7 +183,10 @@ class RepositoryCache:
         commits = commit_response.json()
 
         if not commits:
-            raise ValueError("Repository has no commits")
+
+            raise ValueError(
+                "Repository has no commits"
+            )
 
         return cls.validate_commit_sha(
             commits[0]["sha"]
@@ -117,14 +198,17 @@ class RepositoryCache:
         return (
             cls.normalize_url(repo_url),
             cls.validate_commit_sha(commit_sha),
-            LOCAL_EMBEDDING_MODEL,
+            embedding_cache_key(),
             cls.INDEX_VERSION
         )
 
     @classmethod
     def get(cls, repo_url, commit_sha):
 
-        key = cls.build_key(repo_url, commit_sha)
+        key = cls.build_key(
+            repo_url,
+            commit_sha
+        )
 
         with cls._lock:
 
@@ -141,11 +225,15 @@ class RepositoryCache:
 
                 return None
 
-            age = time.monotonic() - entry["created_at"]
+            age = (
+                time.monotonic() -
+                entry["created_at"]
+            )
 
             if age > cls.TTL_SECONDS:
 
                 del cls._cache[key]
+
                 cls._misses += 1
 
                 print(
@@ -156,6 +244,7 @@ class RepositoryCache:
                 return None
 
             cls._cache.move_to_end(key)
+
             cls._hits += 1
 
             print(
@@ -164,21 +253,40 @@ class RepositoryCache:
             )
 
             print(
-                f"[RepositoryCache] Commit: {commit_sha[:12]}",
+                f"[RepositoryCache] Commit: "
+                f"{commit_sha[:12]}",
                 flush=True
             )
 
             return entry["data"].copy()
 
     @classmethod
-    def store(cls, repo_url, commit_sha, data):
+    def prepare_for_build(cls):
 
-        key = cls.build_key(repo_url, commit_sha)
+        if not cloud_embedding_enabled():
+            return
 
         with cls._lock:
 
-            # Preserve different historical snapshots.
-            # Each commit has its own cache entry.
+            if cls._cache:
+
+                print(
+                    "[RepositoryCache] "
+                    "Evicting old cloud snapshot",
+                    flush=True
+                )
+
+                cls._cache.clear()
+
+    @classmethod
+    def store(cls, repo_url, commit_sha, data):
+
+        key = cls.build_key(
+            repo_url,
+            commit_sha
+        )
+
+        with cls._lock:
 
             cls._cache[key] = {
                 "created_at": time.monotonic(),
@@ -187,26 +295,28 @@ class RepositoryCache:
 
             cls._cache.move_to_end(key)
 
-            # Bounded Least Recently Used eviction.
-
             while len(cls._cache) > cls.MAX_REPOSITORIES:
 
                 cls._cache.popitem(last=False)
 
             print(
-                "[RepositoryCache] Repository snapshot cached",
+                "[RepositoryCache] "
+                "Repository snapshot cached",
                 flush=True
             )
 
             print(
-                f"[RepositoryCache] Cached commit: {commit_sha[:12]}",
+                f"[RepositoryCache] Cached commit: "
+                f"{commit_sha[:12]}",
                 flush=True
             )
 
     @classmethod
     def invalidate(cls, repo_url):
 
-        normalized = cls.normalize_url(repo_url)
+        normalized = cls.normalize_url(
+            repo_url
+        )
 
         with cls._lock:
 
@@ -217,6 +327,7 @@ class RepositoryCache:
             ]
 
             for key in keys:
+
                 del cls._cache[key]
 
             return len(keys)
@@ -229,6 +340,7 @@ class RepositoryCache:
             cls._cache.clear()
 
             cls._hits = 0
+
             cls._misses = 0
 
     @classmethod
@@ -236,11 +348,14 @@ class RepositoryCache:
 
         with cls._lock:
 
-            total_requests = cls._hits + cls._misses
+            total_requests = (
+                cls._hits + cls._misses
+            )
 
             hit_rate = (
                 round(
-                    cls._hits / total_requests * 100,
+                    cls._hits /
+                    total_requests * 100,
                     2
                 )
                 if total_requests else 0.0
@@ -251,8 +366,12 @@ class RepositoryCache:
             }
 
             return {
-                "cached_repositories": len(unique_repositories),
-                "cached_snapshots": len(cls._cache),
+                "cached_repositories": len(
+                    unique_repositories
+                ),
+                "cached_snapshots": len(
+                    cls._cache
+                ),
                 "cache_hits": cls._hits,
                 "cache_misses": cls._misses,
                 "total_cache_requests": total_requests,

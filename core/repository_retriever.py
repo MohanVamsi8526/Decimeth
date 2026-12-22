@@ -1,15 +1,23 @@
-
 import io
 import time
 import zipfile
+import tempfile
+import gc
 import requests
 
+from contextlib import contextmanager
 from pathlib import PurePosixPath
 
 from langchain_core.documents import Document
 from langchain_community.vectorstores import FAISS
 
-from core.embedding_provider import get_embeddings
+from core.embedding_provider import (
+    get_embeddings,
+    cloud_embedding_enabled,
+    embedding_provider_name,
+    embedding_model_name
+)
+
 from core.hybrid_retriever import HybridRetriever
 from core.repository_cache import RepositoryCache
 
@@ -17,6 +25,11 @@ from config import GITHUB_TOKEN
 
 
 class RepositoryRetriever:
+
+    MAX_CLOUD_ARCHIVE_BYTES = 20 * 1024 * 1024
+    MAX_CLOUD_SOURCE_BYTES = 4 * 1024 * 1024
+    MAX_CLOUD_ARCHIVE_ENTRIES = 20000
+    MAX_CHUNKS = 500
 
     SUPPORTED_EXTENSIONS = {
         ".py", ".js", ".jsx", ".ts", ".tsx",
@@ -52,6 +65,111 @@ class RepositoryRetriever:
             "index_build_seconds": 0.0
         }
 
+    @contextmanager
+    def _download_archive(self, url, headers):
+
+        # Local research mode.
+
+        if not cloud_embedding_enabled():
+
+            response = requests.get(
+                url,
+                headers=headers,
+                timeout=90
+            )
+
+            response.raise_for_status()
+
+            with zipfile.ZipFile(
+                io.BytesIO(response.content)
+            ) as archive:
+
+                yield archive
+
+            return
+
+        # Cloud mode: stream repository ZIP
+        # to temporary disk rather than RAM.
+
+        with tempfile.TemporaryFile(
+            mode="w+b"
+        ) as temporary_file:
+
+            with requests.get(
+                url,
+                headers=headers,
+                timeout=(10, 90),
+                stream=True
+            ) as response:
+
+                response.raise_for_status()
+
+                size = 0
+
+                content_length = response.headers.get(
+                    "Content-Length"
+                )
+
+                if content_length:
+
+                    try:
+
+                        reported_size = int(
+                            content_length
+                        )
+
+                    except (ValueError, TypeError):
+
+                        reported_size = 0
+
+                    if (
+                        reported_size >
+                        self.MAX_CLOUD_ARCHIVE_BYTES
+                    ):
+
+                        raise ValueError(
+                            "Repository archive is too large "
+                            "for cloud mode "
+                            "(20 MiB download limit)"
+                        )
+
+                for chunk in response.iter_content(
+                    chunk_size=64 * 1024
+                ):
+
+                    if not chunk:
+                        continue
+
+                    size += len(chunk)
+
+                    if size > self.MAX_CLOUD_ARCHIVE_BYTES:
+
+                        raise ValueError(
+                            "Repository archive is too large "
+                            "for cloud mode "
+                            "(20 MiB download limit)"
+                        )
+
+                    temporary_file.write(chunk)
+
+            temporary_file.seek(0)
+
+            with zipfile.ZipFile(
+                temporary_file
+            ) as archive:
+
+                if (
+                    len(archive.infolist()) >
+                    self.MAX_CLOUD_ARCHIVE_ENTRIES
+                ):
+
+                    raise ValueError(
+                        "Repository contains too many "
+                        "archive entries for cloud mode"
+                    )
+
+                yield archive
+
     def load_repository(self, repo_url, commit_sha=None):
 
         start_time = time.perf_counter()
@@ -78,7 +196,7 @@ class RepositoryRetriever:
 
         commit_start = time.perf_counter()
 
-        # Historical snapshot support for research.
+        # Historical snapshot support.
 
         if commit_sha is not None:
 
@@ -89,6 +207,12 @@ class RepositoryRetriever:
             )
 
             self.snapshot_mode = "historical"
+
+            if cloud_embedding_enabled():
+
+                RepositoryCache.verify_public_repository(
+                    self.repo_url
+                )
 
             print(
                 "[Repository] Using specified commit",
@@ -110,18 +234,22 @@ class RepositoryRetriever:
                 )
             )
 
-        self.cache_metrics["commit_lookup_seconds"] = round(
+        self.cache_metrics[
+            "commit_lookup_seconds"
+        ] = round(
             time.perf_counter() - commit_start,
             3
         )
 
         print(
-            f"[Repository] Commit: {self.commit_sha[:12]}",
+            f"[Repository] Commit: "
+            f"{self.commit_sha[:12]}",
             flush=True
         )
 
         print(
-            f"[Repository] Snapshot mode: {self.snapshot_mode}",
+            f"[Repository] Snapshot mode: "
+            f"{self.snapshot_mode}",
             flush=True
         )
 
@@ -133,9 +261,13 @@ class RepositoryRetriever:
         if cached is not None:
 
             self.files = cached["files"].copy()
-            self.documents = list(cached["documents"])
+
+            self.documents = list(
+                cached["documents"]
+            )
 
             self.embeddings = cached["embeddings"]
+
             self.vector_store = cached["vector_store"]
 
             self.hybrid_retriever = cached[
@@ -157,11 +289,21 @@ class RepositoryRetriever:
             )
 
             print(
-                f"[Repository] Loaded {len(self.files)} cached files",
+                f"[Repository] Loaded "
+                f"{len(self.files)} cached files",
                 flush=True
             )
 
             return self.files
+
+        # Release previous cloud index before
+        # allocating a new repository snapshot.
+
+        if cloud_embedding_enabled():
+
+            RepositoryCache.prepare_for_build()
+
+            gc.collect()
 
         owner, repo = self.repo_url.split("/")[-2:]
 
@@ -175,7 +317,7 @@ class RepositoryRetriever:
                 f"Bearer {GITHUB_TOKEN}"
             )
 
-        # Download the exact requested snapshot.
+        # Download exact requested commit.
 
         url = (
             f"https://api.github.com/repos/"
@@ -187,16 +329,11 @@ class RepositoryRetriever:
             flush=True
         )
 
-        response = requests.get(
+        source_bytes = 0
+
+        with self._download_archive(
             url,
-            headers=headers,
-            timeout=90
-        )
-
-        response.raise_for_status()
-
-        with zipfile.ZipFile(
-            io.BytesIO(response.content)
+            headers
         ) as archive:
 
             for item in archive.infolist():
@@ -217,18 +354,21 @@ class RepositoryRetriever:
                     part in self.IGNORED_FOLDERS
                     for part in parts
                 ):
+
                     continue
 
                 if any(
                     part.startswith(".env")
                     for part in parts
                 ):
+
                     continue
 
                 if path.endswith((
                     "package-lock.json",
                     "composer.lock"
                 )):
+
                     continue
 
                 extension = PurePosixPath(
@@ -241,7 +381,20 @@ class RepositoryRetriever:
                 if item.file_size > 100_000:
                     continue
 
-                content = archive.read(item).decode(
+                if (
+                    cloud_embedding_enabled()
+                    and source_bytes + item.file_size >
+                    self.MAX_CLOUD_SOURCE_BYTES
+                ):
+
+                    raise ValueError(
+                        "Repository source exceeds "
+                        "the 4 MiB cloud indexing limit"
+                    )
+
+                raw_content = archive.read(item)
+
+                content = raw_content.decode(
                     "utf-8",
                     errors="replace"
                 )
@@ -249,6 +402,20 @@ class RepositoryRetriever:
                 if content.strip():
 
                     self.files[path] = content
+
+                    source_bytes += len(
+                        raw_content
+                    )
+
+                    if (
+                        cloud_embedding_enabled()
+                        and len(self.files) > self.MAX_CHUNKS
+                    ):
+
+                        raise ValueError(
+                            "Repository exceeds the "
+                            "500-chunk cloud indexing limit"
+                        )
 
         if not self.files:
 
@@ -264,7 +431,8 @@ class RepositoryRetriever:
         )
 
         print(
-            f"[Repository] Loaded {len(self.files)} files",
+            f"[Repository] Loaded "
+            f"{len(self.files)} files",
             flush=True
         )
 
@@ -345,6 +513,13 @@ class RepositoryRetriever:
 
                 self.documents.append(document)
 
+                if len(self.documents) > self.MAX_CHUNKS:
+
+                    raise ValueError(
+                        "Repository exceeds current "
+                        "500-chunk indexing limit"
+                    )
+
                 if end == len(lines):
                     break
 
@@ -354,7 +529,7 @@ class RepositoryRetriever:
                 "No documents available for indexing"
             )
 
-        if len(self.documents) > 500:
+        if len(self.documents) > self.MAX_CHUNKS:
 
             raise ValueError(
                 "Repository exceeds current "
@@ -362,7 +537,8 @@ class RepositoryRetriever:
             )
 
         print(
-            f"[Repository] Created {len(self.documents)} chunks",
+            f"[Repository] Created "
+            f"{len(self.documents)} chunks",
             flush=True
         )
 
@@ -455,16 +631,41 @@ class RepositoryRetriever:
 
             metadata = {
                 **document.metadata,
+
                 "retrieval_mode": mode,
-                "dense_rank": result["dense_rank"],
-                "sparse_rank": result["sparse_rank"],
-                "dense_distance": result["dense_distance"],
-                "bm25_score": result["bm25_score"],
-                "rrf_score": result["rrf_score"],
-                "retrieval_rank": result["final_rank"],
-                "commit_sha": self.commit_sha,
-                "cache_hit": self.cache_hit,
-                "snapshot_mode": self.snapshot_mode
+
+                "embedding_provider":
+                    embedding_provider_name(),
+
+                "embedding_model":
+                    embedding_model_name(),
+
+                "dense_rank":
+                    result["dense_rank"],
+
+                "sparse_rank":
+                    result["sparse_rank"],
+
+                "dense_distance":
+                    result["dense_distance"],
+
+                "bm25_score":
+                    result["bm25_score"],
+
+                "rrf_score":
+                    result["rrf_score"],
+
+                "retrieval_rank":
+                    result["final_rank"],
+
+                "commit_sha":
+                    self.commit_sha,
+
+                "cache_hit":
+                    self.cache_hit,
+
+                "snapshot_mode":
+                    self.snapshot_mode
             }
 
             enriched_document = Document(
@@ -472,7 +673,9 @@ class RepositoryRetriever:
                 metadata=metadata
             )
 
-            documents.append(enriched_document)
+            documents.append(
+                enriched_document
+            )
 
             self.last_retrieval_results.append(
                 metadata.copy()
@@ -487,7 +690,8 @@ class RepositoryRetriever:
             )
 
             print(
-                f"[Retrieval] Rank {result['final_rank']} | "
+                f"[Retrieval] Rank "
+                f"{result['final_rank']} | "
                 f"{metadata['file']} | "
                 f"RRF: {score_text}",
                 flush=True
@@ -506,10 +710,22 @@ class RepositoryRetriever:
 
         return {
             "repository": self.repo_url,
+
             "commit_sha": self.commit_sha,
+
             "snapshot_mode": self.snapshot_mode,
+
             "cache_hit": self.cache_hit,
-            "performance": self.cache_metrics.copy(),
+
+            "embedding_provider":
+                embedding_provider_name(),
+
+            "embedding_model":
+                embedding_model_name(),
+
+            "performance":
+                self.cache_metrics.copy(),
+
             "global_cache_statistics": (
                 RepositoryCache.get_statistics()
             )
