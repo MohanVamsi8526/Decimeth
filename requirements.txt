@@ -8,7 +8,8 @@ google-genai
 pydantic
 python-dotenv
 requests
-networkxcryptography==51.0.1
+networkx
+cryptography==51.0.1
 Flask-JWT-Extended==4.7.4
 Flask-SQLAlchemy==3.1.1
 huggingface_hub==2.7.0
