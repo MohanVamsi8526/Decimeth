@@ -18,3 +18,9 @@ openai==3.69.1
 rank-bm25==0.2.2
 sentence-transformers==6.3.0
 transformers==5.27.1
+Flask-Migrate==4.1.0
+SQLAlchemy==2.1.10
+Werkzeug==3.1.9
+email-validator==2.4.0
+google-auth==2.63.6
+langchain-core==1.9.5
