@@ -374,47 +374,105 @@ def analyze():
             "error": "Invalid GitHub repository URL"
         }), 400
 
-    # Restrict this version to public repositories.
-    # Do not expose private repositories accessible
-    # through the server's global GitHub token.
+    # Verify public repositories with the configured GitHub token.
+    # The server token must have no access to private repositories.
     import requests
+    import re
+
+    repo_path = repo_url.removeprefix(
+        "https://github.com/"
+    ).rstrip("/").removesuffix(".git")
+
+    if (
+        not repo_url.startswith("https://github.com/")
+        or not re.fullmatch(
+            r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+",
+            repo_path
+        )
+        or repo_path.rsplit("/", 1)[-1] in {".", ".."}
+    ):
+        return jsonify({
+            "error": "Invalid GitHub repository URL"
+        }), 400
+
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "Decimeth"
+    }
+
+    github_token = os.getenv("GITHUB_TOKEN", "").strip()
+
+    if github_token:
+        headers["Authorization"] = f"Bearer {github_token}"
+    else:
+        app.logger.warning(
+            "GITHUB_TOKEN is not configured; "
+            "using unauthenticated GitHub verification"
+        )
 
     try:
-
-        repo_path = repo_url.removeprefix(
-            "https://github.com/"
-        )
-
         repository_response = requests.get(
             f"https://api.github.com/repos/{repo_path}",
-            headers={
-                "Accept": "application/vnd.github+json"
-            },
-            timeout=15
+            headers=headers,
+            timeout=20
         )
 
-        if repository_response.status_code != 200:
+        status = repository_response.status_code
 
-            return jsonify({
-                "error": (
-                    "Repository is unavailable or "
-                    "could not be verified as public"
+        if status != 200:
+            app.logger.warning(
+                "GitHub repository verification failed: "
+                "HTTP %s, rate limit remaining=%s",
+                status,
+                repository_response.headers.get(
+                    "X-RateLimit-Remaining", "unknown"
                 )
-            }), 400
+            )
+
+        if status == 401:
+            return jsonify({
+                "error": "GitHub authentication failed. "
+                         "Contact the administrator."
+            }), 502
+
+        if status in (403, 429):
+            return jsonify({
+                "error": "GitHub API access restricted or "
+                         "rate limited. Please try again later."
+            }), 503
+
+        if status == 404:
+            return jsonify({
+                "error": "Repository not found or inaccessible. "
+                         "Only public repositories are supported."
+            }), 404
+
+        if status != 200:
+            return jsonify({
+                "error": "GitHub repository verification failed."
+            }), 502
 
         repository_data = repository_response.json()
 
-        if repository_data.get("private") is not False:
-
+        if not isinstance(repository_data, dict):
             return jsonify({
-                "error": (
-                    "Private repository analysis "
-                    "is not enabled"
-                )
+                "error": "Unexpected GitHub verification response."
+            }), 502
+
+        if (
+            repository_data.get("private") is not False
+            or repository_data.get(
+                "visibility", "public"
+            ) != "public"
+        ):
+            return jsonify({
+                "error": "Private repository analysis is not enabled"
             }), 403
 
-    except requests.RequestException:
-
+    except (requests.RequestException, ValueError):
+        app.logger.warning(
+            "GitHub repository verification request failed"
+        )
         return jsonify({
             "error": "Unable to verify GitHub repository"
         }), 502
@@ -764,9 +822,6 @@ def research_results():
 # ==========================================
 # START SERVER
 # ==========================================
-
-from research.controlled_api import controlled_api
-app.register_blueprint(controlled_api)
 
 if __name__ == "__main__":
 
