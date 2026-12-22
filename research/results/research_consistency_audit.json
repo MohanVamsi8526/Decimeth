@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-21T23:01:12.721106",
+  "evaluation_k": 10,
+  "summary": [
+    {
+      "experiment": "benchmark",
+      "method": "BM25",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.4,
+      "recall_at_k": 0.9,
+      "f1_at_k": 0.5524,
+      "rr_at_k": 0.6666,
+      "ap_at_k": 0.4868,
+      "ndcg_at_k": 0.6762
+    },
+    {
+      "experiment": "benchmark",
+      "method": "Dense",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.25,
+      "recall_at_k": 0.575,
+      "f1_at_k": 0.3477,
+      "rr_at_k": 0.75,
+      "ap_at_k": 0.3035,
+      "ndcg_at_k": 0.4992
+    },
+    {
+      "experiment": "benchmark",
+      "method": "Hybrid",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.35,
+      "recall_at_k": 0.775,
+      "f1_at_k": 0.4809,
+      "rr_at_k": 0.75,
+      "ap_at_k": 0.4788,
+      "ndcg_at_k": 0.6644
+    },
+    {
+      "experiment": "benchmark",
+      "method": "GraphBaseline",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.45,
+      "recall_at_k": 1.0,
+      "f1_at_k": 0.619,
+      "rr_at_k": 0.75,
+      "ap_at_k": 0.638,
+      "ndcg_at_k": 0.8009
+    },
+    {
+      "experiment": "benchmark",
+      "method": "HEIR",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.35,
+      "recall_at_k": 0.775,
+      "f1_at_k": 0.4809,
+      "rr_at_k": 0.75,
+      "ap_at_k": 0.5017,
+      "ndcg_at_k": 0.6763
+    },
+    {
+      "experiment": "ablation",
+      "method": "Full_HEIR",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.45,
+      "recall_at_k": 1.0,
+      "f1_at_k": 0.619,
+      "rr_at_k": 1.0,
+      "ap_at_k": 0.6589,
+      "ndcg_at_k": 0.8467
+    },
+    {
+      "experiment": "ablation",
+      "method": "Without_Static",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.45,
+      "recall_at_k": 1.0,
+      "f1_at_k": 0.619,
+      "rr_at_k": 1.0,
+      "ap_at_k": 0.6553,
+      "ndcg_at_k": 0.8458
+    },
+    {
+      "experiment": "ablation",
+      "method": "Without_Dependency",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.35,
+      "recall_at_k": 0.8,
+      "f1_at_k": 0.4857,
+      "rr_at_k": 0.75,
+      "ap_at_k": 0.4639,
+      "ndcg_at_k": 0.6545
+    },
+    {
+      "experiment": "ablation",
+      "method": "Retrieval_Only",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.25,
+      "recall_at_k": 0.575,
+      "f1_at_k": 0.3477,
+      "rr_at_k": 0.75,
+      "ap_at_k": 0.4202,
+      "ndcg_at_k": 0.5752
+    },
+    {
+      "experiment": "ablation",
+      "method": "Dependency_Only",
+      "evaluated_cases": 2,
+      "k": 10,
+      "precision_at_k": 0.4,
+      "recall_at_k": 0.9,
+      "f1_at_k": 0.5524,
+      "rr_at_k": 1.0,
+      "ap_at_k": 0.6083,
+      "ndcg_at_k": 0.7959
+    }
+  ],
+  "heir_consistency_checks": [
+    {
+      "case_id": "mohanvamsi8526-atlas-port-33cd9a836978",
+      "matched_recorded_inputs": true,
+      "identical_ranked_predictions": false,
+      "benchmark_f1": 0.5333,
+      "ablation_f1": 0.6667,
+      "benchmark_ndcg": 0.5983,
+      "ablation_ndcg": 0.8033
+    },
+    {
+      "case_id": "mohanvamsi8526-atlas-port-db07f8fef2dc",
+      "matched_recorded_inputs": true,
+      "identical_ranked_predictions": false,
+      "benchmark_f1": 0.4286,
+      "ablation_f1": 0.5714,
+      "benchmark_ndcg": 0.7542,
+      "ablation_ndcg": 0.89
+    }
+  ],
+  "limitations": [
+    "Metrics are recalculated from saved predictions.",
+    "This audit does not rerun the ranking pipeline.",
+    "Matching recorded inputs do not establish identical runtime configurations.",
+    "Historical changed files are proxy labels."
+  ]
+}

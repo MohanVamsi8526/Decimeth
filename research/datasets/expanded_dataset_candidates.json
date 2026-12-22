@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-12-21T22:59:06.995886",
+  "total_cases": 10,
+  "label_method": "Historical Git diff",
+  "review_required": true,
+  "limitations": [
+    "Commit subjects are decision proxies.",
+    "Changed files are incomplete impact labels.",
+    "Added files are excluded from this existing-file evaluation.",
+    "Manual case review is required before benchmarking."
+  ],
+  "cases": [
+    {
+      "case_id": "pallets-flask-7689f98403e2",
+      "repository": "https://github.com/pallets/flask",
+      "commit_sha": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+      "target_commit_sha": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+      "decision": "drop support for Python 3.10",
+      "category": "historical_change",
+      "reference_files": [
+        "src/flask/cli.py",
+        "src/flask/helpers.py",
+        "src/flask/sessions.py",
+        "tests/test_appctx.py",
+        "tests/test_basic.py",
+        "tests/test_config.py",
+        "tests/test_json_tag.py"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "pallets-flask-89992954ec71",
+      "repository": "https://github.com/pallets/flask",
+      "commit_sha": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+      "target_commit_sha": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "decision": "add app.query route decorator",
+      "category": "historical_change",
+      "reference_files": [
+        "src/flask/sansio/scaffold.py",
+        "tests/test_basic.py"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "pallets-flask-7203feabf723",
+      "repository": "https://github.com/pallets/flask",
+      "commit_sha": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "target_commit_sha": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "decision": "Fix IPv6 server name parsing",
+      "category": "historical_change",
+      "reference_files": [
+        "src/flask/app.py",
+        "tests/test_basic.py"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "pallets-flask-de8429ffda8c",
+      "repository": "https://github.com/pallets/flask",
+      "commit_sha": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+      "target_commit_sha": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "decision": "Fix IPv6 session transactions",
+      "category": "historical_change",
+      "reference_files": [
+        "src/flask/testing.py",
+        "tests/test_testing.py"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "pallets-flask-5ce121dd841e",
+      "repository": "https://github.com/pallets/flask",
+      "commit_sha": "8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4",
+      "target_commit_sha": "5ce121dd841e2dc2594d0ed3954278f4101d3521",
+      "decision": "Replace the use of private `monkeypatch` fixture API",
+      "category": "historical_change",
+      "reference_files": [
+        "tests/conftest.py",
+        "tests/test_cli.py"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "expressjs-express-1c6f1b0fe400",
+      "repository": "https://github.com/expressjs/express",
+      "commit_sha": "0dee2c52c7c873498f8ed7d8ee4ddd0a04d3ada8",
+      "target_commit_sha": "1c6f1b0fe4000977b9a7b4f34097e4d527dd9824",
+      "decision": "test: expand coverage for request, response and view behavior (#7112)",
+      "category": "historical_change",
+      "reference_files": [
+        "test/app.listen.js",
+        "test/app.render.js",
+        "test/req.is.js",
+        "test/res.append.js",
+        "test/res.jsonp.js",
+        "test/res.render.js",
+        "test/res.sendFile.js"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "expressjs-express-a419aa735038",
+      "repository": "https://github.com/expressjs/express",
+      "commit_sha": "6d2df035a95f3d1002be3e29997b7a4bfe976b5f",
+      "target_commit_sha": "a419aa7350389a275ab45fde2e849ed1f02449ef",
+      "decision": "Revert \"build(deps-dev): bump supertest from 6.3.0 to 7.3.0 (#7494)\" (#7518)",
+      "category": "historical_change",
+      "reference_files": [
+        "test/acceptance/downloads.js",
+        "test/express.static.js",
+        "test/support/utils.js"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "expressjs-express-6d2df035a95f",
+      "repository": "https://github.com/expressjs/express",
+      "commit_sha": "cf6722bf89a86905281d9160b6482e08166b5ef0",
+      "target_commit_sha": "6d2df035a95f3d1002be3e29997b7a4bfe976b5f",
+      "decision": "build(deps-dev): bump supertest from 6.3.0 to 7.3.0 (#7494)",
+      "category": "historical_change",
+      "reference_files": [
+        "test/acceptance/downloads.js",
+        "test/express.static.js",
+        "test/support/utils.js"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "expressjs-express-8c2fcfcb7d37",
+      "repository": "https://github.com/expressjs/express",
+      "commit_sha": "9efc29e280018dafc1f0617f3a3d28f4e463b7be",
+      "target_commit_sha": "8c2fcfcb7d37c9c2e89363b7b86a092768c3a8a3",
+      "decision": "docs: fix typos and a stale API reference in lib comments (#7512)",
+      "category": "historical_change",
+      "reference_files": [
+        "lib/request.js",
+        "lib/response.js"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    },
+    {
+      "case_id": "expressjs-express-9efc29e28001",
+      "repository": "https://github.com/expressjs/express",
+      "commit_sha": "2717ae3cbf2bdc3f946d22ea6a4e0b5bd438b87b",
+      "target_commit_sha": "9efc29e280018dafc1f0617f3a3d28f4e463b7be",
+      "decision": "docs: fix pass-through typos (#7509)",
+      "category": "historical_change",
+      "reference_files": [
+        "lib/response.js",
+        "test/app.router.js"
+      ],
+      "label_source": "git_diff_existing_source_files",
+      "review_required": true
+    }
+  ]
+}

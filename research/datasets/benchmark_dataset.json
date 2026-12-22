@@ -1,0 +1,71 @@
+{
+    "dataset_name": "Decimeth Engineering Impact Benchmark",
+    "version": "1.0",
+    "description": "Commit-specific engineering decisions with independently established reference files.",
+    "statistics": {
+        "total_test_cases": 2,
+        "total_repositories": 1,
+        "total_repository_snapshots": 2,
+        "categories": {
+            "feature": 2
+        },
+        "label_sources": {
+            "github_historical_commit": 2
+        },
+        "total_reference_files": 9,
+        "average_reference_files": 4.5,
+        "evaluation_ready": true
+    },
+    "test_cases": [
+        {
+            "id": "mohanvamsi8526-atlas-port-db07f8fef2dc",
+            "repository": "https://github.com/mohanvamsi8526/atlas-port",
+            "commit_sha": "33cd9a8369783014a7bf9681811b9c93116d8a34",
+            "change_commit_sha": "db07f8fef2dcdaeb006cc3aaf9fb4d418dcf1c78",
+            "decision": "Added all files",
+            "category": "feature",
+            "reference_files": [
+                "app.py",
+                "routes/model_route.py",
+                "services/model_service.py",
+                "services/parser_service.py"
+            ],
+            "newly_created_files": [
+                "Dockerfile",
+                "routes/profile.py"
+            ],
+            "excluded_files": [
+                "requirements.txt"
+            ],
+            "label_source": "github_historical_commit",
+            "label_status": "silver_standard",
+            "review_status": "pending_manual_review",
+            "reference_url": "https://github.com/mohanvamsi8526/atlas-port/commit/db07f8fef2dcdaeb006cc3aaf9fb4d418dcf1c78",
+            "commit_date": "2025-05-21T12:32:38Z"
+        },
+        {
+            "id": "mohanvamsi8526-atlas-port-33cd9a836978",
+            "repository": "https://github.com/mohanvamsi8526/atlas-port",
+            "commit_sha": "96a22f19dc6180c8baa13f2d7cfb59b901a9e099",
+            "change_commit_sha": "33cd9a8369783014a7bf9681811b9c93116d8a34",
+            "decision": "Added l2 backend",
+            "category": "feature",
+            "reference_files": [
+                "app.py",
+                "routes/ats_route.py",
+                "routes/auth_route.py",
+                "routes/model_route.py",
+                "services/model_service.py"
+            ],
+            "newly_created_files": [],
+            "excluded_files": [
+                ".env"
+            ],
+            "label_source": "github_historical_commit",
+            "label_status": "silver_standard",
+            "review_status": "pending_manual_review",
+            "reference_url": "https://github.com/mohanvamsi8526/atlas-port/commit/33cd9a8369783014a7bf9681811b9c93116d8a34",
+            "commit_date": "2025-04-21T09:56:43Z"
+        }
+    ]
+}

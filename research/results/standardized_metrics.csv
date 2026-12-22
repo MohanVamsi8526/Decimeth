@@ -1,0 +1,11 @@
+experiment,method,evaluated_cases,k,precision_at_k,recall_at_k,f1_at_k,rr_at_k,ap_at_k,ndcg_at_k
+benchmark,BM25,2,10,0.4,0.9,0.5524,0.6666,0.4868,0.6762
+benchmark,Dense,2,10,0.25,0.575,0.3477,0.75,0.3035,0.4992
+benchmark,Hybrid,2,10,0.35,0.775,0.4809,0.75,0.4788,0.6644
+benchmark,GraphBaseline,2,10,0.45,1.0,0.619,0.75,0.638,0.8009
+benchmark,HEIR,2,10,0.35,0.775,0.4809,0.75,0.5017,0.6763
+ablation,Full_HEIR,2,10,0.45,1.0,0.619,1.0,0.6589,0.8467
+ablation,Without_Static,2,10,0.45,1.0,0.619,1.0,0.6553,0.8458
+ablation,Without_Dependency,2,10,0.35,0.8,0.4857,0.75,0.4639,0.6545
+ablation,Retrieval_Only,2,10,0.25,0.575,0.3477,0.75,0.4202,0.5752
+ablation,Dependency_Only,2,10,0.4,0.9,0.5524,1.0,0.6083,0.7959

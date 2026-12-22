@@ -1,0 +1,6 @@
+method,evaluated_cases,precision,recall,f1_score,reciprocal_rank,average_precision,ndcg,recall_at_3,recall_at_5,recall_at_10,execution_seconds
+Full_HEIR,2,0.45,1.0,0.619,1.0,0.6589,0.8467,0.35,0.45,1.0,0.0604
+Without_Static,2,0.45,1.0,0.619,1.0,0.6553,0.8458,0.35,0.45,1.0,0.0603
+Without_Dependency,2,0.35,0.8,0.4857,0.75,0.4639,0.6545,0.35,0.45,0.8,0.0601
+Retrieval_Only,2,0.25,0.575,0.3477,0.75,0.4202,0.5752,0.45,0.45,0.575,0.0604
+Dependency_Only,2,0.4,0.9,0.5524,1.0,0.6083,0.7959,0.325,0.55,0.9,0.06

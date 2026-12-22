@@ -1,0 +1,716 @@
+
+/* =========================================
+   DECIMETH — BRAND AND MOTION SYSTEM
+========================================= */
+
+:root {
+  --nav-height: 94px;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-height) + 15px);
+}
+
+/* =========================================
+   PREMIUM BRAND IDENTITY
+========================================= */
+
+.navbar .brand {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  gap: 12px;
+  color: #f5f5f6;
+}
+
+.navbar .brand-symbol {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  transition:
+    transform 0.45s var(--ease),
+    filter 0.35s ease;
+}
+
+.navbar .brand-symbol svg {
+  width: 43px;
+  height: 43px;
+}
+
+.navbar .brand:hover .brand-symbol {
+  transform: rotate(-8deg) scale(1.05);
+  filter: drop-shadow(0 0 12px #ffffff35);
+}
+
+.preview-brand svg {
+  flex-shrink: 0;
+}
+
+.landing-footer .brand {
+  font-size: 30px;
+  letter-spacing: -1.5px;
+}
+
+.landing-footer .brand-symbol svg {
+  width: 31px;
+  height: 31px;
+}
+
+/* =========================================
+   EXPANDED NAVIGATION
+========================================= */
+
+.navbar {
+  background: #111214;
+  border-bottom: 1px solid #2c2f35;
+}
+
+.navbar-inner {
+  width: 100%;
+  height: var(--nav-height);
+
+  padding: 0 clamp(25px, 4vw, 85px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 32px;
+}
+
+.desktop-navigation {
+  display: flex;
+  flex: 1;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: clamp(28px, 4.3vw, 85px);
+
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.desktop-navigation .nav-link {
+  position: relative;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+
+  padding: 17px 0;
+
+  color: #bdc1ca;
+  background: transparent;
+  border: none;
+  white-space: nowrap;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s var(--ease);
+}
+
+.desktop-navigation .nav-link:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.desktop-navigation .nav-link.active {
+  color: #ffffff;
+}
+
+.desktop-navigation .nav-link::after {
+  bottom: 7px;
+  height: 1px;
+  background: #d7dbe380;
+}
+
+.nav-active-indicator {
+  bottom: 7px;
+  height: 2px;
+  background: #f1f1f3;
+  box-shadow: 0 0 12px #ffffff45;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.navbar-actions .login-button {
+  font-size: 18px;
+  padding: 15px 25px;
+  border-radius: 8px;
+}
+
+.navbar-actions .nav-cta {
+  font-size: 18px;
+  padding: 15px 27px;
+  min-height: 55px;
+}
+
+/* =========================================
+   SECTION 2 — PRODUCT MOTION
+========================================= */
+
+/* Enhanced dashboard preview frame */
+
+.product-preview {
+  position: relative;
+}
+
+.product-preview::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+
+  background: linear-gradient(
+    125deg,
+    #9ca6b53c,
+    transparent 35%,
+    transparent 65%,
+    #737d8f20
+  );
+
+  z-index: -1;
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.preview-window {
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.preview-window:hover {
+  border-color: #6c7585;
+
+  box-shadow:
+    0 25px 75px #00000080,
+    0 0 40px #d0daeb0d;
+}
+
+/* File-row highlighting */
+
+.preview-file {
+  transition:
+    background 0.25s,
+    padding 0.25s var(--ease);
+}
+
+.preview-file:hover {
+  background: #262b32;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Feature-card illuminated edges */
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #dce2ed90,
+    transparent
+  );
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+/* Animated signal moving through dependency graph */
+
+.dependency-line {
+  position: relative;
+}
+
+.dependency-line::after {
+  content: '';
+  position: absolute;
+
+  top: 0;
+  left: -2px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: #e0e6f0;
+
+  box-shadow: 0 0 10px #dce5f490;
+
+  animation: dependency-signal 2.4s ease-in-out infinite;
+}
+
+@keyframes dependency-signal {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Evidence inspection animation */
+
+.evidence-mini {
+  position: relative;
+  overflow: hidden;
+}
+
+.evidence-mini::after {
+  content: '';
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 50%;
+  height: 100%;
+
+  background: linear-gradient(
+    100deg,
+    transparent,
+    #a9dabc15,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  pointer-events: none;
+
+  transition: left 0.8s var(--ease);
+}
+
+.feature-card:hover .evidence-mini::after {
+  left: 130%;
+}
+
+.evidence-mini > svg {
+  transition: transform 0.4s var(--ease);
+}
+
+.feature-card:hover .evidence-mini > svg {
+  transform: scale(1.2);
+}
+
+/* =========================================
+   SECTION 3 — WORKFLOW MOTION
+========================================= */
+
+.workflow-step.active {
+  box-shadow:
+    inset 0 1px 0 #ffffff0b,
+    0 8px 25px #00000015;
+}
+
+.workflow-step .step-number {
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Animate the selected step icon */
+
+.workflow-icon {
+  position: relative;
+
+  background: linear-gradient(
+    145deg,
+    #353b47,
+    #22262d
+  );
+
+  box-shadow: 0 0 30px #bac7dd0c;
+}
+
+.workflow-icon::after {
+  content: '';
+  position: absolute;
+
+  inset: -5px;
+  border: 1px solid #aeb8c818;
+  border-radius: 20px;
+
+  animation: workflow-icon-ring 3.5s ease-in-out infinite;
+}
+
+@keyframes workflow-icon-ring {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Progress segments reveal with each step */
+
+.workflow-progress span.filled {
+  transform-origin: left;
+  animation: workflow-fill 0.65s var(--ease) both;
+}
+
+@keyframes workflow-fill {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   SECTION 4 — RESEARCH MOTION
+========================================= */
+
+.research-stack {
+  position: relative;
+}
+
+/* Light travelling through the research stack */
+
+.research-stack::after {
+  content: '';
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: -15px;
+
+  width: 1px;
+
+  background: linear-gradient(
+    transparent,
+    #bcc7d870,
+    transparent
+  );
+
+  background-size: 100% 200%;
+
+  animation: research-signal 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes research-signal {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 200%;
+  }
+}
+
+.research-layer {
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s,
+    background 0.35s ease;
+}
+
+.research-layer:hover {
+  background: linear-gradient(
+    110deg,
+    #333842,
+    #191c20
+  );
+}
+
+/* Subtle illuminated research icon */
+
+.research-explanation > svg {
+  animation: research-icon-glow 5s ease-in-out infinite;
+}
+
+@keyframes research-icon-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 #cad4e300);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 12px #cad4e340);
+  }
+}
+
+/* Metric hover response */
+
+.research-metrics span {
+  cursor: default;
+}
+
+.research-metrics span:hover {
+  box-shadow: 0 5px 20px #ffffff10;
+}
+
+/* =========================================
+   SECTION 5 — INTEGRATION MOTION
+========================================= */
+
+.integration-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.integration-card::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at top left,
+    #c1cde312,
+    transparent 70%
+  );
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.integration-card:hover::after {
+  opacity: 1;
+}
+
+/* Integration icon response */
+
+.integration-icon {
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.integration-card:hover .integration-icon {
+  transform: translateY(-5px) rotate(-4deg) scale(1.06);
+  border-color: #929baa;
+  box-shadow: 0 0 25px #c8d2e328;
+}
+
+/* Final cinematic CTA lighting */
+
+.final-cta::after {
+  content: '';
+  position: absolute;
+
+  width: 65%;
+  height: 160%;
+
+  top: -30%;
+  right: -20%;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse,
+    #aebdd215,
+    transparent 65%
+  );
+
+  animation: cta-ambient-light 9s ease-in-out infinite;
+}
+
+@keyframes cta-ambient-light {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translateX(-15%);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   RESPONSIVE NAVIGATION
+========================================= */
+
+@media (max-width: 1450px) {
+
+  .navbar .brand {
+    font-size: 35px;
+  }
+
+  .navbar .brand-symbol svg {
+    width: 37px;
+    height: 37px;
+  }
+
+  .desktop-navigation {
+    gap: 32px;
+  }
+
+  .desktop-navigation .nav-link {
+    font-size: 18px;
+  }
+
+  .navbar-actions .login-button,
+  .navbar-actions .nav-cta {
+    font-size: 16px;
+    padding: 13px 20px;
+  }
+}
+
+@media (max-width: 1250px) {
+
+  .navbar-inner {
+    padding: 0 25px;
+    gap: 20px;
+  }
+
+  .navbar .brand {
+    font-size: 32px;
+  }
+
+  .desktop-navigation {
+    gap: 22px;
+  }
+
+  .desktop-navigation .nav-link {
+    font-size: 16px;
+  }
+
+  .navbar-actions {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1050px) {
+
+  :root {
+    --nav-height: 74px;
+  }
+
+  .navbar-inner {
+    padding: 0 22px;
+  }
+
+  .navbar .brand {
+    font-size: 32px;
+  }
+
+  .navbar .brand-symbol {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar .brand-symbol svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar .desktop-navigation,
+  .navbar .navbar-actions {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+    place-items: center;
+
+    background: #23262c;
+    color: white;
+
+    border: 1px solid #424750;
+    border-radius: 7px;
+
+    padding: 9px;
+  }
+
+  .mobile-navigation {
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+    gap: 12px;
+
+    background: #191b1f;
+    border-top: 1px solid #373b43;
+  }
+
+  .mobile-navigation a {
+    font-size: 17px;
+    color: #c9cdd5;
+    padding: 12px;
+    border-radius: 6px;
+  }
+
+  .mobile-navigation a.active,
+  .mobile-navigation a:hover {
+    background: #2a2e35;
+    color: white;
+  }
+}
+
+@media (max-width: 650px) {
+
+  :root {
+    --nav-height: 68px;
+  }
+
+  .navbar-inner {
+    padding: 0 18px;
+  }
+
+  .navbar .brand {
+    font-size: 29px;
+  }
+
+  .research-stack::after {
+    display: none;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dependency-line::after,
+  .workflow-icon::after,
+  .workflow-progress span.filled,
+  .research-stack::after,
+  .research-explanation > svg,
+  .final-cta::after {
+    animation: none !important;
+  }
+
+}

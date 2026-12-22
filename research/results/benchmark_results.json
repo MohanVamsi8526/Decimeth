@@ -1,0 +1,1826 @@
+{
+    "framework": "Decimeth V2.0",
+    "experiment": "Comparative Engineering Impact Ranking",
+    "experiment_status": "completed",
+    "configuration": {
+        "retrieval_k": 20,
+        "evaluation_k": 10,
+        "dependency_depth": 2,
+        "ranking_weights": {
+            "retrieval": 0.5,
+            "dependency": 0.35,
+            "static": 0.15
+        },
+        "methods": [
+            "BM25",
+            "Dense",
+            "Hybrid",
+            "GraphBaseline",
+            "HEIR"
+        ],
+        "aggregation": "macro_average"
+    },
+    "dataset_statistics": {
+        "total_cases": 2,
+        "successful_cases": 2,
+        "failed_cases": 0
+    },
+    "summary": {
+        "BM25": {
+            "evaluated_cases": 2,
+            "average_metrics": {
+                "precision": 0.4222,
+                "recall": 0.9,
+                "f1_score": 0.5714,
+                "reciprocal_rank": 0.6666,
+                "average_precision": 0.4868,
+                "ndcg": 0.6762,
+                "recall_at_3": 0.225,
+                "recall_at_5": 0.45,
+                "recall_at_10": 0.9,
+                "execution_seconds": 0.0065
+            }
+        },
+        "Dense": {
+            "evaluated_cases": 2,
+            "average_metrics": {
+                "precision": 0.25,
+                "recall": 0.575,
+                "f1_score": 0.3477,
+                "reciprocal_rank": 0.75,
+                "average_precision": 0.3035,
+                "ndcg": 0.4992,
+                "recall_at_3": 0.225,
+                "recall_at_5": 0.35,
+                "recall_at_10": 0.575,
+                "execution_seconds": 0.0486
+            }
+        },
+        "Hybrid": {
+            "evaluated_cases": 2,
+            "average_metrics": {
+                "precision": 0.35,
+                "recall": 0.775,
+                "f1_score": 0.4809,
+                "reciprocal_rank": 0.75,
+                "average_precision": 0.4788,
+                "ndcg": 0.6644,
+                "recall_at_3": 0.35,
+                "recall_at_5": 0.45,
+                "recall_at_10": 0.775,
+                "execution_seconds": 0.0448
+            }
+        },
+        "GraphBaseline": {
+            "evaluated_cases": 2,
+            "average_metrics": {
+                "precision": 0.45,
+                "recall": 1.0,
+                "f1_score": 0.619,
+                "reciprocal_rank": 0.75,
+                "average_precision": 0.638,
+                "ndcg": 0.8009,
+                "recall_at_3": 0.45,
+                "recall_at_5": 0.55,
+                "recall_at_10": 1.0,
+                "execution_seconds": 0.0455
+            }
+        },
+        "HEIR": {
+            "evaluated_cases": 2,
+            "average_metrics": {
+                "precision": 0.35,
+                "recall": 0.775,
+                "f1_score": 0.4809,
+                "reciprocal_rank": 0.75,
+                "average_precision": 0.5017,
+                "ndcg": 0.6763,
+                "recall_at_3": 0.35,
+                "recall_at_5": 0.55,
+                "recall_at_10": 0.775,
+                "execution_seconds": 0.046
+            }
+        }
+    },
+    "case_results": [
+        {
+            "case_id": "mohanvamsi8526-atlas-port-db07f8fef2dc",
+            "repository": "https://github.com/mohanvamsi8526/atlas-port",
+            "commit_sha": "33cd9a8369783014a7bf9681811b9c93116d8a34",
+            "change_commit_sha": "db07f8fef2dcdaeb006cc3aaf9fb4d418dcf1c78",
+            "decision": "Added all files",
+            "category": "feature",
+            "label_source": "github_historical_commit",
+            "reference_files": [
+                "app.py",
+                "routes/model_route.py",
+                "services/model_service.py",
+                "services/parser_service.py"
+            ],
+            "original_reference_files": [
+                "app.py",
+                "routes/model_route.py",
+                "services/model_service.py",
+                "services/parser_service.py"
+            ],
+            "excluded_reference_files": [],
+            "repository_statistics": {
+                "total_files": 17,
+                "indexed_chunks": 19,
+                "graph_nodes": 17,
+                "graph_edges": 20
+            },
+            "cache_statistics": {
+                "repository": "https://github.com/mohanvamsi8526/atlas-port",
+                "commit_sha": "33cd9a8369783014a7bf9681811b9c93116d8a34",
+                "snapshot_mode": "historical",
+                "cache_hit": false,
+                "performance": {
+                    "commit_lookup_seconds": 0.001,
+                    "repository_load_seconds": 36.555,
+                    "index_build_seconds": 51.846
+                },
+                "global_cache_statistics": {
+                    "cached_repositories": 1,
+                    "cached_snapshots": 1,
+                    "cache_hits": 0,
+                    "cache_misses": 1,
+                    "total_cache_requests": 1,
+                    "cache_hit_rate": 0.0,
+                    "max_repositories": 5,
+                    "max_snapshots": 5,
+                    "ttl_seconds": 3600,
+                    "eviction_policy": "LRU",
+                    "storage_type": "in_memory",
+                    "snapshot_isolation": true
+                }
+            },
+            "preparation_seconds": 98.083,
+            "total_case_seconds": 98.1603,
+            "method_results": [
+                {
+                    "method": "BM25",
+                    "predicted_files": [
+                        "app.py",
+                        "services/user_service.py",
+                        "docker-compose.yml",
+                        "routes/model_route.py",
+                        "routes/ats_route.py",
+                        "services/parser_service.py",
+                        "services/model_service.py",
+                        "routes/parser_route.py",
+                        "schemas/userschema.py",
+                        "services/ats_service.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "services/model_service.py",
+                        "services/parser_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.4,
+                        "recall": 1.0,
+                        "f1_score": 0.5714,
+                        "reciprocal_rank": 1.0,
+                        "average_precision": 0.6429,
+                        "ndcg": 0.8277,
+                        "true_positives": 4,
+                        "false_positives": 6,
+                        "false_negatives": 0,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/model_route.py",
+                            "services/model_service.py",
+                            "services/parser_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "docker-compose.yml",
+                            "routes/ats_route.py",
+                            "routes/parser_route.py",
+                            "schemas/userschema.py",
+                            "services/ats_service.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [],
+                        "recall_at_3": 0.25,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 1.0,
+                        "execution_seconds": 0.0041,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "Dense",
+                    "predicted_files": [
+                        "app.py",
+                        "schemas/encrypt_schema.py",
+                        "schemas/userschema.py",
+                        "routes/model_route.py",
+                        "routes/ats_route.py",
+                        ".vscode/settings.json",
+                        "routes/parser_route.py",
+                        "config/db.py",
+                        "services/ats_service.py",
+                        "services/parser_service.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "services/model_service.py",
+                        "services/parser_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.3,
+                        "recall": 0.75,
+                        "f1_score": 0.4286,
+                        "reciprocal_rank": 1.0,
+                        "average_precision": 0.45,
+                        "ndcg": 0.6714,
+                        "true_positives": 3,
+                        "false_positives": 7,
+                        "false_negatives": 1,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/model_route.py",
+                            "services/parser_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            ".vscode/settings.json",
+                            "config/db.py",
+                            "routes/ats_route.py",
+                            "routes/parser_route.py",
+                            "schemas/encrypt_schema.py",
+                            "schemas/userschema.py",
+                            "services/ats_service.py"
+                        ],
+                        "missed_files": [
+                            "services/model_service.py"
+                        ],
+                        "recall_at_3": 0.25,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.75,
+                        "execution_seconds": 0.0347,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "Hybrid",
+                    "predicted_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "routes/ats_route.py",
+                        "schemas/userschema.py",
+                        "schemas/encrypt_schema.py",
+                        "routes/parser_route.py",
+                        "docker-compose.yml",
+                        "services/model_service.py",
+                        "services/user_service.py",
+                        "services/ats_service.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "services/model_service.py",
+                        "services/parser_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.3,
+                        "recall": 0.75,
+                        "f1_score": 0.4286,
+                        "reciprocal_rank": 1.0,
+                        "average_precision": 0.5938,
+                        "ndcg": 0.7598,
+                        "true_positives": 3,
+                        "false_positives": 7,
+                        "false_negatives": 1,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/model_route.py",
+                            "services/model_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "docker-compose.yml",
+                            "routes/ats_route.py",
+                            "routes/parser_route.py",
+                            "schemas/encrypt_schema.py",
+                            "schemas/userschema.py",
+                            "services/ats_service.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [
+                            "services/parser_service.py"
+                        ],
+                        "recall_at_3": 0.5,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.75,
+                        "execution_seconds": 0.0345,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "GraphBaseline",
+                    "predicted_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "config/db.py",
+                        "routes/ats_route.py",
+                        "routes/auth_route.py",
+                        "routes/user_route.py",
+                        "schemas/userschema.py",
+                        "schemas/encrypt_schema.py",
+                        "services/model_service.py",
+                        "services/parser_service.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "services/model_service.py",
+                        "services/parser_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.4,
+                        "recall": 1.0,
+                        "f1_score": 0.5714,
+                        "reciprocal_rank": 1.0,
+                        "average_precision": 0.6833,
+                        "ndcg": 0.867,
+                        "true_positives": 4,
+                        "false_positives": 6,
+                        "false_negatives": 0,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/model_route.py",
+                            "services/model_service.py",
+                            "services/parser_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "config/db.py",
+                            "routes/ats_route.py",
+                            "routes/auth_route.py",
+                            "routes/user_route.py",
+                            "schemas/encrypt_schema.py",
+                            "schemas/userschema.py"
+                        ],
+                        "missed_files": [],
+                        "recall_at_3": 0.5,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 1.0,
+                        "execution_seconds": 0.0355,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "HEIR",
+                    "predicted_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "routes/ats_route.py",
+                        "services/user_service.py",
+                        "routes/user_route.py",
+                        "routes/auth_route.py",
+                        "routes/parser_route.py",
+                        "schemas/userschema.py",
+                        "services/parser_service.py",
+                        "models/user_model.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/model_route.py",
+                        "services/model_service.py",
+                        "services/parser_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.3,
+                        "recall": 0.75,
+                        "f1_score": 0.4286,
+                        "reciprocal_rank": 1.0,
+                        "average_precision": 0.5833,
+                        "ndcg": 0.7542,
+                        "true_positives": 3,
+                        "false_positives": 7,
+                        "false_negatives": 1,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/model_route.py",
+                            "services/parser_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "models/user_model.py",
+                            "routes/ats_route.py",
+                            "routes/auth_route.py",
+                            "routes/parser_route.py",
+                            "routes/user_route.py",
+                            "schemas/userschema.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [
+                            "services/model_service.py"
+                        ],
+                        "recall_at_3": 0.5,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.75,
+                        "execution_seconds": 0.0359,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    },
+                    "impact_rankings": [
+                        {
+                            "file": "app.py",
+                            "impact_score": 0.770963,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 1.0,
+                                "dependency_relevance": 0.619531,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "app.py",
+                                    "start_line": 1,
+                                    "end_line": 28,
+                                    "retrieval_rank": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/model_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/model_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/ats_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/ats_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "schemas/userschema.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py",
+                                        "schemas/userschema.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/model_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/model_route.py",
+                                        "services/model_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py",
+                                        "services/user_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/ats_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/ats_route.py",
+                                        "services/ats_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/ats_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/auth_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "config/db.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/user_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/user_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/authentication.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py",
+                                        "services/authentication.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 1
+                        },
+                        {
+                            "file": "routes/model_route.py",
+                            "impact_score": 0.731982,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.953125,
+                                "dependency_relevance": 0.575121,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/model_route.py",
+                                    "start_line": 1,
+                                    "end_line": 44,
+                                    "retrieval_rank": 2
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "app.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/model_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/model_route.py",
+                                        "services/model_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/model_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 2
+                        },
+                        {
+                            "file": "routes/ats_route.py",
+                            "impact_score": 0.723045,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.938462,
+                                "dependency_relevance": 0.570533,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/ats_route.py",
+                                    "start_line": 1,
+                                    "end_line": 25,
+                                    "retrieval_rank": 3
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "app.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/ats_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/ats_route.py",
+                                        "services/ats_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/ats_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 3
+                        },
+                        {
+                            "file": "services/user_service.py",
+                            "impact_score": 0.720482,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.882961,
+                                "dependency_relevance": 0.602001,
+                                "static_complexity_proxy": 0.45534
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/user_service.py",
+                                    "start_line": 1,
+                                    "end_line": 22,
+                                    "retrieval_rank": 9
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "schemas/userschema.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "services/user_service.py",
+                                        "schemas/userschema.py"
+                                    ]
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/auth_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "services/user_service.py",
+                                        "models/user_model.py",
+                                        "config/db.py"
+                                    ]
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/user_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "models/user_model.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "services/user_service.py",
+                                        "models/user_model.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 4
+                        },
+                        {
+                            "file": "routes/user_route.py",
+                            "impact_score": 0.711442,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.824927,
+                                "dependency_relevance": 0.602001,
+                                "static_complexity_proxy": 0.588519
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/user_route.py",
+                                    "start_line": 1,
+                                    "end_line": 28,
+                                    "retrieval_rank": 16
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "app.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "schemas/userschema.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "schemas/userschema.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "services/user_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "config/db.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "models/user_model.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "services/user_service.py",
+                                        "models/user_model.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 5
+                        },
+                        {
+                            "file": "routes/auth_route.py",
+                            "impact_score": 0.707882,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.835773,
+                                "dependency_relevance": 0.602001,
+                                "static_complexity_proxy": 0.528634
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/auth_route.py",
+                                    "start_line": 51,
+                                    "end_line": 78,
+                                    "retrieval_rank": 14
+                                },
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/auth_route.py",
+                                    "start_line": 1,
+                                    "end_line": 60,
+                                    "retrieval_rank": 18
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "app.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "schemas/userschema.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/auth_route.py",
+                                        "schemas/userschema.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/auth_route.py",
+                                        "services/user_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/auth_route.py",
+                                        "config/db.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/authentication.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/auth_route.py",
+                                        "services/authentication.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "models/user_model.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "routes/auth_route.py",
+                                        "services/user_service.py",
+                                        "models/user_model.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 6
+                        },
+                        {
+                            "file": "routes/parser_route.py",
+                            "impact_score": 0.702858,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.903753,
+                                "dependency_relevance": 0.56244,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/parser_route.py",
+                                    "start_line": 1,
+                                    "end_line": 25,
+                                    "retrieval_rank": 6
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/parser_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 7
+                        },
+                        {
+                            "file": "schemas/userschema.py",
+                            "impact_score": 0.650536,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.926156,
+                                "dependency_relevance": 0.309036,
+                                "static_complexity_proxy": 0.528634
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "schemas/userschema.py",
+                                    "start_line": 1,
+                                    "end_line": 29,
+                                    "retrieval_rank": 4
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/auth_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/user_route.py",
+                                    "distance": 1
+                                }
+                            ],
+                            "rank": 8
+                        },
+                        {
+                            "file": "services/parser_service.py",
+                            "impact_score": 0.645276,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.865292,
+                                "dependency_relevance": 0.333594,
+                                "static_complexity_proxy": 0.639151
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/parser_service.py",
+                                    "start_line": 51,
+                                    "end_line": 66,
+                                    "retrieval_rank": 12
+                                },
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/parser_service.py",
+                                    "start_line": 1,
+                                    "end_line": 60,
+                                    "retrieval_rank": 13
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/model_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/ats_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/parser_route.py",
+                                    "distance": 1
+                                }
+                            ],
+                            "rank": 9
+                        },
+                        {
+                            "file": "models/user_model.py",
+                            "impact_score": 0.640104,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.792208,
+                                "dependency_relevance": 0.542493,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "models/user_model.py",
+                                    "start_line": 1,
+                                    "end_line": 16,
+                                    "retrieval_rank": 19
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "models/user_model.py",
+                                        "config/db.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 10
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "case_id": "mohanvamsi8526-atlas-port-33cd9a836978",
+            "repository": "https://github.com/mohanvamsi8526/atlas-port",
+            "commit_sha": "96a22f19dc6180c8baa13f2d7cfb59b901a9e099",
+            "change_commit_sha": "33cd9a8369783014a7bf9681811b9c93116d8a34",
+            "decision": "Added l2 backend",
+            "category": "feature",
+            "label_source": "github_historical_commit",
+            "reference_files": [
+                "app.py",
+                "routes/ats_route.py",
+                "routes/auth_route.py",
+                "routes/model_route.py",
+                "services/model_service.py"
+            ],
+            "original_reference_files": [
+                "app.py",
+                "routes/ats_route.py",
+                "routes/auth_route.py",
+                "routes/model_route.py",
+                "services/model_service.py"
+            ],
+            "excluded_reference_files": [],
+            "repository_statistics": {
+                "total_files": 17,
+                "indexed_chunks": 19,
+                "graph_nodes": 17,
+                "graph_edges": 20
+            },
+            "cache_statistics": {
+                "repository": "https://github.com/mohanvamsi8526/atlas-port",
+                "commit_sha": "96a22f19dc6180c8baa13f2d7cfb59b901a9e099",
+                "snapshot_mode": "historical",
+                "cache_hit": false,
+                "performance": {
+                    "commit_lookup_seconds": 0.0,
+                    "repository_load_seconds": 38.84,
+                    "index_build_seconds": 2.921
+                },
+                "global_cache_statistics": {
+                    "cached_repositories": 1,
+                    "cached_snapshots": 2,
+                    "cache_hits": 0,
+                    "cache_misses": 2,
+                    "total_cache_requests": 2,
+                    "cache_hit_rate": 0.0,
+                    "max_repositories": 5,
+                    "max_snapshots": 5,
+                    "ttl_seconds": 3600,
+                    "eviction_policy": "LRU",
+                    "storage_type": "in_memory",
+                    "snapshot_isolation": true
+                }
+            },
+            "preparation_seconds": 48.5476,
+            "total_case_seconds": 48.6781,
+            "method_results": [
+                {
+                    "method": "BM25",
+                    "predicted_files": [
+                        "services/parser_service.py",
+                        "services/ats_service.py",
+                        "services/model_service.py",
+                        "app.py",
+                        "services/user_service.py",
+                        "schemas/userschema.py",
+                        "routes/parser_route.py",
+                        "routes/ats_route.py",
+                        "routes/model_route.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/ats_route.py",
+                        "routes/auth_route.py",
+                        "routes/model_route.py",
+                        "services/model_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.4444,
+                        "recall": 0.8,
+                        "f1_score": 0.5714,
+                        "reciprocal_rank": 0.3333,
+                        "average_precision": 0.3306,
+                        "ndcg": 0.5247,
+                        "true_positives": 4,
+                        "false_positives": 5,
+                        "false_negatives": 1,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/ats_route.py",
+                            "routes/model_route.py",
+                            "services/model_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "routes/parser_route.py",
+                            "schemas/userschema.py",
+                            "services/ats_service.py",
+                            "services/parser_service.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [
+                            "routes/auth_route.py"
+                        ],
+                        "recall_at_3": 0.2,
+                        "recall_at_5": 0.4,
+                        "recall_at_10": 0.8,
+                        "execution_seconds": 0.0088,
+                        "returned_files": 9,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "Dense",
+                    "predicted_files": [
+                        "schemas/userschema.py",
+                        "app.py",
+                        "services/parser_service.py",
+                        "schemas/encrypt_schema.py",
+                        "config/db.py",
+                        "routes/user_route.py",
+                        "services/model_service.py",
+                        "models/user_model.py",
+                        "services/user_service.py",
+                        "services/ats_service.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/ats_route.py",
+                        "routes/auth_route.py",
+                        "routes/model_route.py",
+                        "services/model_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.2,
+                        "recall": 0.4,
+                        "f1_score": 0.2667,
+                        "reciprocal_rank": 0.5,
+                        "average_precision": 0.1571,
+                        "ndcg": 0.327,
+                        "true_positives": 2,
+                        "false_positives": 8,
+                        "false_negatives": 3,
+                        "correct_predictions": [
+                            "app.py",
+                            "services/model_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "config/db.py",
+                            "models/user_model.py",
+                            "routes/user_route.py",
+                            "schemas/encrypt_schema.py",
+                            "schemas/userschema.py",
+                            "services/ats_service.py",
+                            "services/parser_service.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [
+                            "routes/ats_route.py",
+                            "routes/auth_route.py",
+                            "routes/model_route.py"
+                        ],
+                        "recall_at_3": 0.2,
+                        "recall_at_5": 0.2,
+                        "recall_at_10": 0.4,
+                        "execution_seconds": 0.0626,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "Hybrid",
+                    "predicted_files": [
+                        "services/parser_service.py",
+                        "app.py",
+                        "schemas/userschema.py",
+                        "services/model_service.py",
+                        "services/ats_service.py",
+                        "services/user_service.py",
+                        "routes/parser_route.py",
+                        "routes/model_route.py",
+                        "routes/ats_route.py",
+                        "schemas/encrypt_schema.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/ats_route.py",
+                        "routes/auth_route.py",
+                        "routes/model_route.py",
+                        "services/model_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.4,
+                        "recall": 0.8,
+                        "f1_score": 0.5333,
+                        "reciprocal_rank": 0.5,
+                        "average_precision": 0.3639,
+                        "ndcg": 0.5691,
+                        "true_positives": 4,
+                        "false_positives": 6,
+                        "false_negatives": 1,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/ats_route.py",
+                            "routes/model_route.py",
+                            "services/model_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "routes/parser_route.py",
+                            "schemas/encrypt_schema.py",
+                            "schemas/userschema.py",
+                            "services/ats_service.py",
+                            "services/parser_service.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [
+                            "routes/auth_route.py"
+                        ],
+                        "recall_at_3": 0.2,
+                        "recall_at_5": 0.4,
+                        "recall_at_10": 0.8,
+                        "execution_seconds": 0.0551,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "GraphBaseline",
+                    "predicted_files": [
+                        "services/parser_service.py",
+                        "routes/ats_route.py",
+                        "routes/model_route.py",
+                        "routes/parser_route.py",
+                        "app.py",
+                        "schemas/userschema.py",
+                        "services/model_service.py",
+                        "routes/auth_route.py",
+                        "routes/user_route.py",
+                        "services/user_service.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/ats_route.py",
+                        "routes/auth_route.py",
+                        "routes/model_route.py",
+                        "services/model_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.5,
+                        "recall": 1.0,
+                        "f1_score": 0.6667,
+                        "reciprocal_rank": 0.5,
+                        "average_precision": 0.5926,
+                        "ndcg": 0.7348,
+                        "true_positives": 5,
+                        "false_positives": 5,
+                        "false_negatives": 0,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/ats_route.py",
+                            "routes/auth_route.py",
+                            "routes/model_route.py",
+                            "services/model_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "routes/parser_route.py",
+                            "routes/user_route.py",
+                            "schemas/userschema.py",
+                            "services/parser_service.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [],
+                        "recall_at_3": 0.4,
+                        "recall_at_5": 0.6,
+                        "recall_at_10": 1.0,
+                        "execution_seconds": 0.0555,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    }
+                },
+                {
+                    "method": "HEIR",
+                    "predicted_files": [
+                        "services/user_service.py",
+                        "app.py",
+                        "routes/parser_route.py",
+                        "routes/model_route.py",
+                        "routes/ats_route.py",
+                        "services/parser_service.py",
+                        "schemas/userschema.py",
+                        "services/model_service.py",
+                        "services/ats_service.py",
+                        "routes/user_route.py"
+                    ],
+                    "reference_files": [
+                        "app.py",
+                        "routes/ats_route.py",
+                        "routes/auth_route.py",
+                        "routes/model_route.py",
+                        "services/model_service.py"
+                    ],
+                    "metrics": {
+                        "precision": 0.4,
+                        "recall": 0.8,
+                        "f1_score": 0.5333,
+                        "reciprocal_rank": 0.5,
+                        "average_precision": 0.42,
+                        "ndcg": 0.5983,
+                        "true_positives": 4,
+                        "false_positives": 6,
+                        "false_negatives": 1,
+                        "correct_predictions": [
+                            "app.py",
+                            "routes/ats_route.py",
+                            "routes/model_route.py",
+                            "services/model_service.py"
+                        ],
+                        "incorrect_predictions": [
+                            "routes/parser_route.py",
+                            "routes/user_route.py",
+                            "schemas/userschema.py",
+                            "services/ats_service.py",
+                            "services/parser_service.py",
+                            "services/user_service.py"
+                        ],
+                        "missed_files": [
+                            "routes/auth_route.py"
+                        ],
+                        "recall_at_3": 0.2,
+                        "recall_at_5": 0.6,
+                        "recall_at_10": 0.8,
+                        "execution_seconds": 0.0561,
+                        "returned_files": 10,
+                        "evaluation_k": 10
+                    },
+                    "impact_rankings": [
+                        {
+                            "file": "services/user_service.py",
+                            "impact_score": 0.748486,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.918733,
+                                "dependency_relevance": 0.63091,
+                                "static_complexity_proxy": 0.45534
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/user_service.py",
+                                    "start_line": 1,
+                                    "end_line": 22,
+                                    "retrieval_rank": 6
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "schemas/userschema.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "services/user_service.py",
+                                        "schemas/userschema.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "services/user_service.py",
+                                        "models/user_model.py",
+                                        "config/db.py"
+                                    ]
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/user_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "models/user_model.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "services/user_service.py",
+                                        "models/user_model.py"
+                                    ]
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/auth_route.py",
+                                    "distance": 1
+                                }
+                            ],
+                            "rank": 1
+                        },
+                        {
+                            "file": "app.py",
+                            "impact_score": 0.742491,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.976669,
+                                "dependency_relevance": 0.571511,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "app.py",
+                                    "start_line": 1,
+                                    "end_line": 28,
+                                    "retrieval_rank": 2
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/ats_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "schemas/userschema.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py",
+                                        "schemas/userschema.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/model_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/model_route.py",
+                                        "services/model_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/ats_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/ats_route.py",
+                                        "services/ats_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py",
+                                        "services/user_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/model_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/model_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/ats_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/ats_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "config/db.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/user_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/user_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "routes/auth_route.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/authentication.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "app.py",
+                                        "routes/auth_route.py",
+                                        "services/authentication.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 2
+                        },
+                        {
+                            "file": "routes/parser_route.py",
+                            "impact_score": 0.721783,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.880311,
+                                "dependency_relevance": 0.65,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/parser_route.py",
+                                    "start_line": 1,
+                                    "end_line": 25,
+                                    "retrieval_rank": 8
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/parser_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 3
+                        },
+                        {
+                            "file": "routes/model_route.py",
+                            "impact_score": 0.721251,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.879248,
+                                "dependency_relevance": 0.65,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/model_route.py",
+                                    "start_line": 1,
+                                    "end_line": 36,
+                                    "retrieval_rank": 9
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/model_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "app.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/model_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/model_route.py",
+                                        "services/model_service.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 4
+                        },
+                        {
+                            "file": "routes/ats_route.py",
+                            "impact_score": 0.712819,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.862384,
+                                "dependency_relevance": 0.65,
+                                "static_complexity_proxy": 0.360849
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/ats_route.py",
+                                    "start_line": 1,
+                                    "end_line": 24,
+                                    "retrieval_rank": 10
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/parser_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/ats_route.py",
+                                        "services/parser_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "app.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/ats_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/ats_route.py",
+                                        "services/ats_service.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 5
+                        },
+                        {
+                            "file": "services/parser_service.py",
+                            "impact_score": 0.703711,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 1.0,
+                                "dependency_relevance": 0.308109,
+                                "static_complexity_proxy": 0.639151
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/parser_service.py",
+                                    "start_line": 51,
+                                    "end_line": 66,
+                                    "retrieval_rank": 1
+                                },
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/parser_service.py",
+                                    "start_line": 1,
+                                    "end_line": 60,
+                                    "retrieval_rank": 7
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/parser_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/model_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/ats_route.py",
+                                    "distance": 1
+                                }
+                            ],
+                            "rank": 6
+                        },
+                        {
+                            "file": "schemas/userschema.py",
+                            "impact_score": 0.677155,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.970631,
+                                "dependency_relevance": 0.321557,
+                                "static_complexity_proxy": 0.528634
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "schemas/userschema.py",
+                                    "start_line": 1,
+                                    "end_line": 29,
+                                    "retrieval_rank": 3
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/user_route.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/auth_route.py",
+                                    "distance": 1
+                                }
+                            ],
+                            "rank": 7
+                        },
+                        {
+                            "file": "services/model_service.py",
+                            "impact_score": 0.615266,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.946815,
+                                "dependency_relevance": 0.307737,
+                                "static_complexity_proxy": 0.22767
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/model_service.py",
+                                    "start_line": 1,
+                                    "end_line": 60,
+                                    "retrieval_rank": 4
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/model_route.py",
+                                    "distance": 1
+                                }
+                            ],
+                            "rank": 8
+                        },
+                        {
+                            "file": "services/ats_service.py",
+                            "impact_score": 0.607131,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.934677,
+                                "dependency_relevance": 0.301835,
+                                "static_complexity_proxy": 0.22767
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "services/ats_service.py",
+                                    "start_line": 1,
+                                    "end_line": 55,
+                                    "retrieval_rank": 5
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "routes/ats_route.py",
+                                    "distance": 1
+                                }
+                            ],
+                            "rank": 9
+                        },
+                        {
+                            "file": "routes/user_route.py",
+                            "impact_score": 0.543884,
+                            "classification": "Primary Impact Candidate",
+                            "signals": {
+                                "retrieval_relevance": 0.469575,
+                                "dependency_relevance": 0.63091,
+                                "static_complexity_proxy": 0.588519
+                            },
+                            "evidence": [
+                                {
+                                    "type": "retrieved_source",
+                                    "file": "routes/user_route.py",
+                                    "start_line": 1,
+                                    "end_line": 28,
+                                    "retrieval_rank": 13
+                                },
+                                {
+                                    "type": "supporting_dependency",
+                                    "related_file": "app.py",
+                                    "distance": 1
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "schemas/userschema.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "schemas/userschema.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "services/user_service.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "services/user_service.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "config/db.py",
+                                    "distance": 1,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "config/db.py"
+                                    ]
+                                },
+                                {
+                                    "type": "dependent_file",
+                                    "related_file": "models/user_model.py",
+                                    "distance": 2,
+                                    "dependency_path": [
+                                        "routes/user_route.py",
+                                        "services/user_service.py",
+                                        "models/user_model.py"
+                                    ]
+                                }
+                            ],
+                            "rank": 10
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "errors": [],
+    "total_execution_seconds": 146.8441,
+    "limitations": [
+        "Historical changed files are silver-standard labels.",
+        "Only indexable existing files are evaluated.",
+        "Excluded reference files are recorded per case.",
+        "The initial dataset is a pilot experiment.",
+        "HEIR weights are heuristic.",
+        "GraphBaseline uses hybrid retrieval seeds.",
+        "All methods share the same parsed decision.",
+        "Method latency excludes shared preparation.",
+        "Graph and HEIR latency include shared hybrid retrieval time.",
+        "Results do not establish statistical superiority."
+    ]
+}

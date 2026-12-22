@@ -1,0 +1,46 @@
+# Database and secrets
+.env
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+
+# Local generated reports
+engineering_report.json
+advanced_engineering_report.md
+cache_benchmark.json
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+instance/
+
+# Frontend dependencies and build
+node_modules/
+dist/
+
+# Temporary backups
+*.bak
+research/backup_*/
+
+# Local logs
+*.log
+
+
+/final_backend_report.md
+/advanced_engineering_report.md
+/engineering_report.json
+/pipeline_output.txt
+/cache_benchmark.json
