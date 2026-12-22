@@ -8,4 +8,12 @@ google-genai
 pydantic
 python-dotenv
 requests
-networkx
+networkxcryptography==51.0.1
+Flask-JWT-Extended==4.7.4
+Flask-SQLAlchemy==3.1.1
+huggingface_hub==2.7.0
+langchain-huggingface==1.3.0
+openai==3.69.1
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+transformers==5.27.1
